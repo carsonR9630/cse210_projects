@@ -10,7 +10,7 @@ public class KnownBird : BirdSightings
     }
     public override string GetStringDetails()
     {
-        return $"{_birdName}: {GetLocation()}  ~ {GetDescription()}";
+        return $"Bird: {_birdName} - Location: {GetLocation()}  ~ Description: '{GetDescription()}'";
     }
     public override string GetSaveString()
     {

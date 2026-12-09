@@ -14,8 +14,9 @@ class Program
         //Console.WriteLine("Done counting");
 
         List<string> animationStrings = new List<string>();
-        animationStrings.Add("N");
-        animationStrings.Add("Z");
+        animationStrings.Add("/8'\'");
+        animationStrings.Add("--8--");
+        animationStrings.Add("'\'8/");
         //foreach(string s in animationStrings)
        // {
        //     Console.Write(s);

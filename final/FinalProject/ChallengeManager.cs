@@ -2,13 +2,19 @@ using System.Runtime.InteropServices;
 
 public class ChallengeManager
 {
-   //abstracts
+   //attributes
    private int _points;
    private List<BirdingChallenges> _challenges = new List<BirdingChallenges>();
    //behaviors
    public void DisplayActiveChallenges()
     {
         //will display the list of challenges the user has started
+        int displayNumber = 1;
+        foreach(BirdingChallenges challenge in _challenges)
+        {
+            Console.WriteLine($"{displayNumber}. {challenge.GetDescription()}");
+            displayNumber++;
+        }
     }
     public void StartChallenge()
     {

@@ -65,11 +65,11 @@ public class FieldJournal
         Console.WriteLine("https://www.audubon.org/bird-guide (ctrl click on the link)");
         Console.Write("Press enter when you are ready to identify the bird ");
         Console.ReadLine();
-        Console.Write("What bird did you identify it as? (Type 'end' if you couldn't find it)");
+        Console.Write("What bird did you identify it as? (Type 'end' if you couldn't find it) ");
         string newBirdName = Console.ReadLine();
         if(newBirdName == "end")
         {
-            Console.WriteLine("It's okay, keep looking when you get a chance");
+            Console.WriteLine("Keep researching what it might be!");
         }
         else
         {

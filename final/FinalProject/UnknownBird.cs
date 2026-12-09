@@ -9,7 +9,7 @@ public class UnknownBird : BirdSightings
     }
     public override string GetStringDetails()
     {
-        return $"Unidentified bird: {GetLocation()}  ~  {GetDescription()}";
+        return $"Unidentified bird - Location: {GetLocation()}  ~  Description: '{GetDescription()}'";
     }
     public override string GetSaveString()
     {
