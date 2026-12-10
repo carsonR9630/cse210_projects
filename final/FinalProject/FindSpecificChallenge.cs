@@ -3,10 +3,12 @@ public class FindSpecificChallenge : BirdingChallenges
     //attribute
     private string _targetBird;
     //constructor
-    public FindSpecificChallenge(string challengeName, string description, string targetBird) : base(challengeName, description, targetBird)
+    public FindSpecificChallenge(string targetBird) : base("FindSpecificChallenge", $"You are looking for a {targetBird}", targetBird)
     {
-        challengeName = "FindSpecificChallenge";
-        description = $"You are looking for a {_targetBird}";
         _targetBird = targetBird;
+    }
+    public override string GetGoal()
+    {
+        return _targetBird;
     }
 }

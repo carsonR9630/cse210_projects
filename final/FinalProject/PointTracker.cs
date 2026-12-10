@@ -5,10 +5,18 @@ public class PointTracker
     private int _level;
 
     //behavior
+    public void SetTotalPoints()
+    {
+        //will call the FieldJournal and ChallengeManager points and add them to _totalPoints
+    }
     public int GetTotalPoints()
     {
-        //will get the points from ChallengeManager and FieldJournal and add them to _totalPoints, and return the value
+        //return the value of totalPoints
         return _totalPoints;
+    }
+    public void SetLevel()
+    {
+        //will determine level based on the points earned
     }
     public int GetLevel()
     {

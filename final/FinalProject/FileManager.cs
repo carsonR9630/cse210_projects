@@ -10,7 +10,8 @@ public class FileManager
     }
     public void SaveFile()
     {
-        //will combine the save strings of both the FieldJournal list and the ChallengeManager list into one file to save for later
+        //will combine the save strings of both the FieldJournal list and the ChallengeManager 
+        //list into one file to save for later
     }
 
 }

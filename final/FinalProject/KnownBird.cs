@@ -8,6 +8,10 @@ public class KnownBird : BirdSightings
     {
         _birdName = birdName;
     }
+    public string GetBirdName()
+    {
+        return _birdName;
+    }
     public override string GetStringDetails()
     {
         return $"Bird: {_birdName} - Location: {GetLocation()}  ~ Description: '{GetDescription()}'";

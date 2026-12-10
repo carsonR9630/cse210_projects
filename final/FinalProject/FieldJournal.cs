@@ -4,12 +4,12 @@ public class FieldJournal
     private List<BirdSightings> _birds = new List<BirdSightings>();
     private int _points;
     //behaviors
-    public void RecordSightings()
+    public (string name, string location) RecordSightings()
     {
         // will add a users sightings to the list, and award points based on what kind of sighting is recorded
         Console.Write("What kind of bird did you see? (if you don't know the type, type 'unknown') ");
         string name = Console.ReadLine();
-        Console.WriteLine("How would you describe the bird? ");
+        Console.Write("How would you describe the bird? ");
         string description = Console.ReadLine();
         Console.Write("Where did you see this bird? ");
         string location = Console.ReadLine();
@@ -25,6 +25,7 @@ public class FieldJournal
             _birds.Add(known);
             _points += 10;
         }
+        return (name, location);
     }
     public void DisplayKnownSightings()
     {
@@ -38,6 +39,28 @@ public class FieldJournal
                 numberDisplay++;
             }
         }
+    }
+    public void MultipleSightings()
+    {
+        List<KnownBird> temporaryKnownBirds = new List<KnownBird>();
+        Console.Write("What birds do you want to see the count on? ");
+        string birdName = Console.ReadLine();
+        int count = 0;
+        foreach(BirdSightings bird in _birds)
+        {
+            if(bird is KnownBird known)
+            {
+                temporaryKnownBirds.Add(known);
+            }
+        }
+        foreach(KnownBird bird in temporaryKnownBirds)
+        {
+            if(bird.GetBirdName() == birdName)
+            {
+                count++;
+            }
+        }
+        Console.WriteLine($"You have seen {count} {birdName}(s) so far.");
     }
     public void IdentifyUnknownBird()
     {
@@ -87,6 +110,6 @@ public class FieldJournal
     public int GetNumberOfBirds()
     {
         //will return the count of how many sightings are in the list
-        return _birds.Count;
+        return _birds.Count();
     }
 }
