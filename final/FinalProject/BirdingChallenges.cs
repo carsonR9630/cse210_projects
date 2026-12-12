@@ -18,9 +18,11 @@ public abstract class BirdingChallenges
     {
         return _description;
     }
+    // all the child classes have the same save string
     public string GetSaveString()
     {
-        return $"{_challengeName},{_description},{_goal}";
+        return $"{_challengeName}|{_goal}";
     }
+    // Each challenge has a goal its looking for and GetGoal gets the goal
     public abstract string GetGoal();
 }

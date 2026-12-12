@@ -7,6 +7,7 @@ public class BirdNumberChallenge : BirdingChallenges
     {
         _numberSightings = numberSightings;
     }
+    // BirdNumberChallenge is looking for a number of sightings
     public override string GetGoal()
     {
         return _numberSightings;

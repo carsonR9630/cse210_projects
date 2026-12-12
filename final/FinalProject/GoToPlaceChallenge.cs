@@ -7,6 +7,7 @@ public class GoToPlaceChallenge : BirdingChallenges
     {
         _targetLocation = targetLocation;
     }
+    //GoToPlaceChallenge is looking for a location
     public override string GetGoal()
     {
         return _targetLocation;

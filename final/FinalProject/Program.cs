@@ -6,13 +6,17 @@ class Program
     {
         FieldJournal journal = new FieldJournal();
         ChallengeManager challenge = new ChallengeManager();
+        PointTracker points = new PointTracker();
+        FileManager file = new FileManager();
         int userMenuChoice = 0;
         Console.Clear();
         Console.WriteLine("Welcome to the Bird Watching program!");
         Thread.Sleep(2000);
-        Console.Clear();
         do
         {
+            Console.Clear();
+            Console.WriteLine($"Total Points: {points.GetTotalPoints()}");
+            Console.WriteLine($"Level: {points.GetLevel()}");
             int numberOfBirds = journal.GetNumberOfBirds();
             Console.WriteLine($"Sightings: {numberOfBirds}");
             Console.WriteLine("Menu Options:");
@@ -29,36 +33,71 @@ class Program
             userMenuChoice = int.Parse(Console.ReadLine());
             if(userMenuChoice == 1)
             {
+                //part of the tuple, allows me to take its values and that it returns and seperate them out 
+                //into two different varaible to check against challenges
                 var sightingsInfo = journal.RecordSightings();
                 string bird = sightingsInfo.name;
                 string place = sightingsInfo.location;
                 string number = journal.GetNumberOfBirds().ToString();
+                //checking each object to see if it completes a challenge
                 challenge.CheckChallengeComplete(bird);
                 challenge.CheckChallengeComplete(place);
                 challenge.CheckChallengeComplete(number);
+                // adds it's points to the total
+                points.ComputeTotalPoints(journal.GetSightingPoints(), challenge.GetChallengePoints());
+                points.SetLevel();
             }
-            if(userMenuChoice == 2)
+            else if(userMenuChoice == 2)
             {
                 journal.DisplayKnownSightings();
                 Thread.Sleep(3000);
             }
-            if(userMenuChoice == 3)
+            else if(userMenuChoice == 3)
             {
                 journal.IdentifyUnknownBird();
+                //also needs to add it's point to the total
+                points.ComputeTotalPoints(journal.GetSightingPoints(), challenge.GetChallengePoints());
+                points.SetLevel();
             }
-            if(userMenuChoice == 4)
+            else if(userMenuChoice == 4)
             {
                 journal.MultipleSightings();
                 Thread.Sleep(3000);
             }
-            if(userMenuChoice == 5)
+            else if(userMenuChoice == 5)
             {
                 challenge.StartChallenge(numberOfBirds);
             }
-            if(userMenuChoice == 6)
+            else if(userMenuChoice == 6)
             {
                 challenge.DisplayActiveChallenges();
                 Thread.Sleep(3000);
+            }
+            else if(userMenuChoice == 7)
+            {
+                file.SaveFile(journal.GetSightingPoints(), challenge.GetChallengePoints(), journal.GetBirdSightings(), challenge.GetBirdingChallenges());
+            }
+            else if(userMenuChoice == 8)
+            {
+                file.LoadFile(journal, challenge);
+                //needs to compute points with the information it gathered
+                points.ComputeTotalPoints(journal.GetSightingPoints(), challenge.GetChallengePoints());
+                points.SetLevel();
+            }
+            else if(userMenuChoice == 9)
+            {
+                Console.WriteLine("");
+                Console.Write("Ending ");
+                for(int i = 0; i < 3; i++)
+                {
+                    Console.Write(".");
+                    Thread.Sleep(1000);
+                }
+            }
+            else
+            {
+                Console.WriteLine("That's not an option");
+                Thread.Sleep(2000);
             }
         }while(userMenuChoice != 9);
     }

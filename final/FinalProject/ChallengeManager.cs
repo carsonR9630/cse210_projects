@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Xml;
 
@@ -9,17 +10,24 @@ public class ChallengeManager
    //behaviors
    public void DisplayActiveChallenges()
     {
-        //will display the list of challenges the user has started
-        int displayNumber = 1;
-        foreach(BirdingChallenges challenge in _challenges)
+        //Displays the list of challenges the user has started
+        if(_challenges.Count == 0)
         {
-            Console.WriteLine($"{displayNumber}. {challenge.GetDescription()}");
-            displayNumber++;
+            Console.WriteLine("No active challenges.");
+        }
+        else
+        {
+            int displayNumber = 1;
+            foreach(BirdingChallenges challenge in _challenges)
+            {
+                Console.WriteLine($"{displayNumber}. {challenge.GetDescription()}");
+                displayNumber++;
+            }
         }
     }
     public void StartChallenge(int birds)
     {
-        //will add challenges to the list
+        //adds challenges to the list, meaning they are now active
         Console.Clear();
         Console.WriteLine(" Challenges:");
         Console.WriteLine("      1. Find a specific Bird (worth 100 points)");
@@ -37,7 +45,8 @@ public class ChallengeManager
         }
         else if(choice == "2")
         {
-            Console.WriteLine($"Your list currently has {birds} birds in it.");
+            Console.WriteLine($"Your list currently has {birds} birds in it."); 
+            //needed a way that I could put GetNumberBird in here so I made birds
             Console.Write("What number would you like that to be after completing this challenge? ");
             string number = Console.ReadLine();
             BirdNumberChallenge goal = new BirdNumberChallenge(number);
@@ -53,7 +62,9 @@ public class ChallengeManager
     }
     public void CheckChallengeComplete(string userInput)
     {
+        //checks if the user has input the goal information the challenges are looking for
         List<BirdingChallenges> completedChallenges = new List<BirdingChallenges>();
+        //made this list so that challenges that are completed can be deleted from the main list
         foreach(BirdingChallenges challenge in _challenges)
         {
             if(challenge is FindSpecificChallenge)
@@ -92,10 +103,23 @@ public class ChallengeManager
             _challenges.Remove(challenge);
         }
     }
-    //temporary to check information
     public int GetChallengePoints()
     {
-        // gets points from this class for PointTracker
+        // gets points from this class for PointTracker, and for FileManager
         return _points;
+    }
+    public void SetChallengePoint(int points)
+    {
+        //sets points so that FileManager can write the points from the loaded file
+        _points = points;
+    }
+    //needed a way to talk to the active lists in FileManager, made both this and the Set version
+    public List<BirdingChallenges> GetBirdingChallenges()
+    {
+        return _challenges;
+    }
+    public void SetChallengeList(BirdingChallenges info)
+    {
+        _challenges.Add(info);
     }
 }

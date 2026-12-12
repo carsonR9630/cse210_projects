@@ -7,10 +7,12 @@ public abstract class BirdSightings
     //behaviors
     public BirdSightings(string description, string location)
     {
+        //I did not include name because Unknown bird doesn't have a name
         _description = description;
         _location = location;
     }
-    public string GetDescription()
+    //found I needed both just description and just location for other classes
+    public string GetDescription() 
     {
         return _description;
     }

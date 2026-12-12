@@ -1,0 +1,6 @@
+25
+150
+UnknownBird|Sesame Street|Big and yellow, singing about triangles
+KnownBird|Stellars Jay|In a tree near my house|Black and blue with a pointed head
+KnownBird|Turkey|Kelly Canyon|Brown
+FindSpecificChallenge|Robin

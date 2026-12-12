@@ -7,6 +7,7 @@ public class FindSpecificChallenge : BirdingChallenges
     {
         _targetBird = targetBird;
     }
+    //FindSpecificChallenge is looking for a specific bird
     public override string GetGoal()
     {
         return _targetBird;
